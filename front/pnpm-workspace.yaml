@@ -33,3 +33,7 @@ overrides:
   # prisma（@prisma/config）経由。Prisma は 7 系の最新でも 7.1.5 を完全一致で固定しており、
   # 親の更新では解消できない。設定ファイルの読み込みにのみ使われ、prisma generate と IT の db push で動作確認済み
   'deepmerge-ts@<8.0.0': ^8.0.0
+  # eslint / testcontainers（foreground-child）経由。Windows でのコマンド・引数インジェクション（#199）
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  # testcontainers（dockerode / @grpc/proto-loader）経由。不正な入力の誤デコード・無制限の再帰（#199）
+  'protobufjs@<7.6.6': ^7.6.6
