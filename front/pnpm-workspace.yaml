@@ -15,7 +15,12 @@ overrides:
   'brace-expansion@<1.1.21': ^1.1.21
   'brace-expansion@>=2.0.0 <2.1.7': ^2.1.7
   'minimatch@<3.1.3': ^3.1.3
-  'minimatch@>=9.0.0 <9.0.7': ^9.0.7
+  # typescript-eslint / glob 経由。9 系には修正版が無いため 11 系へ寄せる（#199）。
+  # 下の glob とセットで扱う: glob 10 系は minimatch 9 系の内部表現に依存しており、11 系と組むと
+  # ワイルドカードがエラーにならず 0 件になる
+  'minimatch@>=9.0.0 <11.0.8': ^11.0.8
+  # testcontainers（archiver-utils）経由。minimatch 11 系に対応した版へ揃える。glob 自体の脆弱性も解消する（#199）
+  'glob@>=10.0.0 <14.0.6': ^14.0.6
   # eslint 経由。YAML のマージキーによる CPU 枯渇
   'js-yaml@>=4.0.0 <4.3.2': ^4.3.2
   # eslint 経由。シンボリックリンクを辿るコピー
@@ -33,3 +38,10 @@ overrides:
   # prisma（@prisma/config）経由。Prisma は 7 系の最新でも 7.1.5 を完全一致で固定しており、
   # 親の更新では解消できない。設定ファイルの読み込みにのみ使われ、prisma generate と IT の db push で動作確認済み
   'deepmerge-ts@<8.0.0': ^8.0.0
+  # eslint / testcontainers（foreground-child）経由。Windows でのコマンド・引数インジェクション（#199）
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  # testcontainers（dockerode / @grpc/proto-loader）経由。不正な入力の誤デコード・無制限の再帰（#199）
+  'protobufjs@<7.6.6': ^7.6.6
+  # prisma（@prisma/config）経由。Schema.TemplateLiteral の ReDoS。Prisma は 6 系・7 系とも脆弱な版を固定しており、
+  # 親の更新では解消できない。Prisma CLI の設定読み込みにのみ使われ、アプリの実行時コードには含まれない（#199）
+  'effect@<3.22.1': ^3.22.1
