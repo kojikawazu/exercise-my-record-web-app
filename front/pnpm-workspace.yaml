@@ -45,3 +45,9 @@ overrides:
   # prisma（@prisma/config）経由。Schema.TemplateLiteral の ReDoS。Prisma は 6 系・7 系とも脆弱な版を固定しており、
   # 親の更新では解消できない。Prisma CLI の設定読み込みにのみ使われ、アプリの実行時コードには含まれない（#199）
   'effect@<3.22.1': ^3.22.1
+  # @babel/core・eslint-plugin-import / react 経由（6 系）、typescript-eslint・eslint-plugin-jsdoc・sharp 経由（7 系）。
+  # range のパースでの ReDoS
+  'semver@>=6.0.0 <6.3.2': ^6.3.2
+  'semver@>=7.0.0 <7.8.6': ^7.8.6
+  # eslint-plugin-react-hooks・knip 経由。制約付きコレクションの検証でのメモリ枯渇（Dependabot は未検出、pnpm audit が検出）
+  'zod@>=4.0.0 <4.6.6': ^4.6.6
